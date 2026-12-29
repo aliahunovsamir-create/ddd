@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐉 Мир Драконов — собирай, открывай, играй!</title>
+  <meta name="description" content="Волшебная вселенная драконов: энциклопедия, магические яйца, коллекция, викторина и магазин." />
+
+  <!-- Шрифты с поддержкой русского языка -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Russo+One&display=swap" rel="stylesheet" />
+
+  <!-- Наши стили -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== ФОН: картинка + затемнение + летающие искры ===== -->
+  <div class="bg"></div>
+  <div class="bg-overlay"></div>
+  <div class="sparkles" id="sparkles"></div>
+
+  <!-- ===== ВЕРХНЯЯ ПАНЕЛЬ ===== -->
+  <header class="topbar">
+    <button class="logo" data-section="home" aria-label="На главную">
+      <span class="logo-icon">🐉</span>
+      <span class="logo-text">МИР ДРАКОНОВ</span>
+    </button>
+
+    <!-- Меню разделов -->
+    <nav class="nav" id="nav">
+      <button class="nav-btn active" data-section="home">🏰 Главная</button>
+      <button class="nav-btn" data-section="encyclopedia">📖 Энциклопедия</button>
+      <button class="nav-btn" data-section="eggs">🥚 Яйца</button>
+      <button class="nav-btn" data-section="collection">🐲 Коллекция</button>
+      <button class="nav-btn" data-section="quiz">❓ Игра</button>
+      <button class="nav-btn" data-section="shop">🛒 Магазин</button>
+      <button class="nav-btn" data-section="profile">👤 Профиль</button>
+    </nav>
+
+    <!-- Монеты, уровень, звук -->
+    <div class="stats">
+      <div class="chip chip-coins" id="headerCoins" title="Монеты">🪙 <span>0</span></div>
+      <div class="chip chip-level" id="headerLevel" title="Уровень">⭐ <span>1</span></div>
+      <button class="chip chip-btn" id="soundBtn" title="Звук вкл/выкл">🔊</button>
+      <button class="burger" id="burger" aria-label="Открыть меню">☰</button>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===================== ГЛАВНАЯ ===================== -->
+    <section class="section active" id="home">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="hero-badge">✨ Волшебная вселенная ждёт тебя</span>
+          <h1 class="hero-title">Добро пожаловать в <span class="gradient-text">Мир Драконов</span></h1>
+          <p class="hero-sub">Изучай драконов пяти стихий, открывай магические яйца, собирай свою коллекцию и стань великим Повелителем драконов!</p>
+          <div class="hero-buttons">
+            <button class="btn btn-gold btn-big" id="startBtn">🚀 Начать приключение</button>
+            <button class="btn btn-glass btn-big" data-section="encyclopedia">📖 Энциклопедия</button>
+          </div>
+          <div class="hero-mini-stats">
+            <div><b id="homeDragons">0</b><span>драконов собрано</span></div>
+            <div><b id="homeEggs">0</b><span>яиц открыто</span></div>
+            <div><b id="homeBest">0</b><span>рекорд в игре</span></div>
+          </div>
+        </div>
+
+        <!-- Большой анимированный дракон -->
+        <div class="hero-dragon-wrap" id="heroDragonWrap">
+          <div class="hero-glow"></div>
+          <div class="hero-ring"></div>
+          <img class="hero-dragon" id="heroDragon" src="img/dragon-hero.webp" alt="Большой фиолетово-золотой дракон" />
+          <div class="hero-fire" id="heroFire"></div>
+        </div>
+      </div>
+
+      <!-- Ежедневный подарок -->
+      <div class="card daily-card">
+        <div class="daily-icon">🎁</div>
+        <div class="daily-text">
+          <h3>Ежедневный подарок</h3>
+          <p id="dailyText">Забери 100 монет каждый день!</p>
+        </div>
+        <button class="btn btn-gold" id="dailyBtn">Забрать</button>
+      </div>
+
+      <!-- Карточки-переходы в разделы -->
+      <h2 class="section-title">Куда отправимся?</h2>
+      <div class="feature-grid">
+        <button class="feature-card" data-section="encyclopedia" style="--c1:#ff7a18;--c2:#ffc83d">
+          <span class="feature-emoji">📖</span><h3>Энциклопедия</h3><p>15 драконов пяти стихий</p>
+        </button>
+        <button class="feature-card" data-section="eggs" style="--c1:#8b5cf6;--c2:#ec4899">
+          <span class="feature-emoji">🥚</span><h3>Магические яйца</h3><p>Разбей яйцо — найди дракона</p>
+        </button>
+        <button class="feature-card" data-section="collection" style="--c1:#3b82f6;--c2:#22d3ee">
+          <span class="feature-emoji">🐲</span><h3>Коллекция</h3><p>Собери всех драконов</p>
+        </button>
+        <button class="feature-card" data-section="quiz" style="--c1:#22c55e;--c2:#a3e635">
+          <span class="feature-emoji">❓</span><h3>Угадай дракона</h3><p>Отвечай и получай очки</p>
+        </button>
+        <button class="feature-card" data-section="shop" style="--c1:#f59e0b;--c2:#ef4444">
+          <span class="feature-emoji">🛒</span><h3>Магазин</h3><p>Яйца за игровые монеты</p>
+        </button>
+        <button class="feature-card" data-section="profile" style="--c1:#a855f7;--c2:#6366f1">
+          <span class="feature-emoji">🏆</span><h3>Профиль</h3><p>Уровень и достижения</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== ЭНЦИКЛОПЕДИЯ ===================== -->
+    <section class="section" id="encyclopedia">
+      <div class="section-head">
+        <h2 class="section-title">📖 Энциклопедия драконов</h2>
+        <p class="section-sub">Узнай всё о драконах пяти стихий. Нажми на карточку, чтобы прочитать подробнее.</p>
+      </div>
+      <!-- Фильтры по стихиям (кнопки создаёт script.js) -->
+      <div class="filters" id="encyclopediaFilters"></div>
+      <div class="dragon-grid" id="encyclopediaGrid"></div>
+    </section>
+
+    <!-- ===================== ЯЙЦА ===================== -->
+    <section class="section" id="eggs">
+      <div class="section-head">
+        <h2 class="section-title">🥚 Магические яйца</h2>
+        <p class="section-sub">Здесь лежат твои яйца. Открой яйцо — и из него вылупится случайный дракон!</p>
+      </div>
+      <div class="egg-grid" id="eggInventory"></div>
+      <div class="empty card" id="eggsEmpty">
+        <div class="empty-emoji">🪺</div>
+        <h3>Гнездо пустое</h3>
+        <p>Загляни в магазин и купи яйцо за монеты.</p>
+        <button class="btn btn-gold" data-section="shop">🛒 В магазин</button>
+      </div>
+    </section>
+
+    <!-- ===================== КОЛЛЕКЦИЯ ===================== -->
+    <section class="section" id="collection">
+      <div class="section-head">
+        <h2 class="section-title">🐲 Моя коллекция</h2>
+        <p class="section-sub">Собрано: <b id="collectionCount">0 / 15</b></p>
+        <div class="progress big"><div class="progress-fill" id="collectionProgress"></div></div>
+      </div>
+      <div class="filters" id="collectionFilters"></div>
+      <div class="dragon-grid" id="collectionGrid"></div>
+    </section>
+
+    <!-- ===================== ИГРА «УГАДАЙ ДРАКОНА» ===================== -->
+    <section class="section" id="quiz">
+      <div class="section-head">
+        <h2 class="section-title">❓ Угадай дракона</h2>
+        <p class="section-sub">10 вопросов о драконах. Отвечай быстрее — получишь больше очков!</p>
+      </div>
+
+      <!-- Экран 1: старт -->
+      <div class="card quiz-card" id="quizStart">
+        <div class="quiz-mascot">🐉❓</div>
+        <h3>Готов проверить свои знания?</h3>
+        <ul class="quiz-rules">
+          <li>✅ Правильный ответ: <b>+10 очков</b> и бонус за скорость</li>
+          <li>🪙 Каждый правильный ответ: <b>+5 монет</b></li>
+          <li>⏱️ На каждый вопрос — <b>15 секунд</b></li>
+          <li>💡 Подсказка: загляни в энциклопедию!</li>
+        </ul>
+        <p class="quiz-best">Твой рекорд: <b id="quizBest">0</b> очков</p>
+        <button class="btn btn-gold btn-big" id="quizStartBtn">▶ Начать игру</button>
+      </div>
+
+      <!-- Экран 2: вопрос -->
+      <div class="card quiz-card hidden" id="quizGame">
+        <div class="quiz-top">
+          <span class="quiz-counter" id="quizCounter">Вопрос 1 / 10</span>
+          <span class="quiz-score">Очки: <b id="quizScore">0</b></span>
+        </div>
+        <div class="timer"><div class="timer-fill" id="timerFill"></div></div>
+        <div class="quiz-question-icon" id="quizIcon">🐉</div>
+        <h3 class="quiz-question" id="quizQuestion">Вопрос</h3>
+        <div class="quiz-answers" id="quizAnswers"></div>
+        <p class="quiz-feedback" id="quizFeedback"></p>
+      </div>
+
+      <!-- Экран 3: результат -->
+      <div class="card quiz-card hidden" id="quizResult">
+        <div class="quiz-mascot" id="resultEmoji">🏆</div>
+        <h3 id="resultTitle">Отлично!</h3>
+        <p class="result-line">Правильных ответов: <b id="resultCorrect">0</b> из 10</p>
+        <p class="result-line">Очки: <b id="resultScore">0</b></p>
+        <p class="result-line">Награда: <b id="resultReward">0</b> 🪙</p>
+        <div class="hero-buttons center">
+          <button class="btn btn-gold" id="quizAgainBtn">🔁 Сыграть ещё</button>
+          <button class="btn btn-glass" data-section="home">🏰 На главную</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== МАГАЗИН ===================== -->
+    <section class="section" id="shop">
+      <div class="section-head">
+        <h2 class="section-title">🛒 Волшебный магазин</h2>
+        <p class="section-sub">У тебя <b class="gold" id="shopCoins">0</b> 🪙. Монеты можно заработать в игре, за подарки и достижения.</p>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+
+    <!-- ===================== ПРОФИЛЬ ===================== -->
+    <section class="section" id="profile">
+      <div class="card profile-card">
+        <div class="avatar" id="profileAvatar">🐉</div>
+        <div class="profile-info">
+          <div class="name-row">
+            <input class="name-input" id="nameInput" maxlength="20" placeholder="Твоё имя" />
+            <button class="btn btn-small btn-magic" id="saveNameBtn">💾 Сохранить</button>
+          </div>
+          <p class="profile-title" id="profileTitle">Новичок</p>
+          <div class="level-row">
+            <span class="level-badge">⭐ Уровень <b id="profileLevel">1</b></span>
+            <span class="xp-text" id="xpText">0 / 100 опыта</span>
+          </div>
+          <div class="progress"><div class="progress-fill xp" id="xpFill"></div></div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="card stat"><span>🪙</span><b id="statCoins">0</b><small>Монеты</small></div>
+        <div class="card stat"><span>🐲</span><b id="statDragons">0/15</b><small>Драконы</small></div>
+        <div class="card stat"><span>🥚</span><b id="statEggs">0</b><small>Яиц открыто</small></div>
+        <div class="card stat"><span>🎯</span><b id="statQuiz">0</b><small>Рекорд в игре</small></div>
+        <div class="card stat"><span>✅</span><b id="statCorrect">0</b><small>Верных ответов</small></div>
+        <div class="card stat"><span>🏅</span><b id="statAch">0</b><small>Достижения</small></div>
+      </div>
+
+      <h2 class="section-title">🏆 Достижения</h2>
+      <div class="ach-grid" id="achGrid"></div>
+
+      <div class="danger-zone">
+        <button class="btn btn-danger" id="resetBtn">🗑️ Сбросить прогресс</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    🐉 Мир Драконов · Прогресс сохраняется автоматически в твоём браузере
+  </footer>
+
+  <!-- ===== ОКНО ОТКРЫТИЯ ЯЙЦА ===== -->
+  <div class="modal" id="eggModal">
+    <div class="modal-box egg-modal-box">
+      <!-- Этап 1: яйцо, по которому нужно стучать -->
+      <div id="eggStage">
+        <h3 id="eggStageTitle">Магическое яйцо</h3>
+        <p class="egg-hint" id="eggHint">Нажми на яйцо 3 раза, чтобы разбить его!</p>
+        <div class="big-egg-wrap">
+          <div class="big-egg" id="bigEgg">
+            <div class="crack crack-1"></div>
+            <div class="crack crack-2"></div>
+            <div class="crack crack-3"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Этап 2: появившийся дракон -->
+      <div id="hatchStage" class="hidden">
+        <div class="hatch-burst"></div>
+        <p class="hatch-label" id="hatchLabel">НОВЫЙ ДРАКОН!</p>
+        <div id="hatchImgWrap"></div>
+        <h3 class="hatch-name" id="hatchName">Имя</h3>
+        <div class="tags" id="hatchTags"></div>
+        <p class="hatch-reward" id="hatchReward"></p>
+        <div class="hero-buttons center">
+          <button class="btn btn-gold" id="hatchAgainBtn">🥚 Открыть ещё</button>
+          <button class="btn btn-glass" id="hatchCloseBtn">Отлично!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ОКНО С ИНФОРМАЦИЕЙ О ДРАКОНЕ ===== -->
+  <div class="modal" id="dragonModal">
+    <div class="modal-box dragon-modal-box">
+      <button class="modal-close" id="dragonModalClose" aria-label="Закрыть">✕</button>
+      <div id="dragonModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Всплывающие уведомления -->
+  <div class="toasts" id="toasts"></div>
+
+  <!-- Наш код -->
+  <script src="script.js"></script>
+</body>
+</html>
